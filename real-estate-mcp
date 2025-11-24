@@ -1,0 +1,41 @@
+{
+  "name": "real-estate-mcp",
+  "description": "Plugin MCP para búsqueda y análisis de propiedades a nivel internacional.",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "search_properties",
+      "description": "Busca propiedades según país, ciudad y rango de precios.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "country": { "type": "string", "description": "País donde se busca la propiedad" },
+          "state": { "type": "string", "description": "Estado, departamento o provincia" },
+          "city": { "type": "string", "description": "Ciudad donde se realizará la búsqueda" },
+          "min_price": { "type": "number", "description": "Precio mínimo" },
+          "max_price": { "type": "number", "description": "Precio máximo" }
+        },
+        "required": ["country", "city"]
+      }
+    },
+    {
+      "name": "property_valuation",
+      "description": "Estimación básica del valor de una propiedad según tamaño y ubicación.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "country": { "type": "string" },
+          "city": { "type": "string" },
+          "area_m2": { "type": "number", "description": "Área en metros cuadrados" },
+          "condition": { 
+            "type": "string",
+            "enum": ["excelente", "bueno", "regular", "malo"],
+            "description": "Estado general del inmueble"
+          }
+        },
+        "required": ["country", "city", "area_m2"]
+      }
+    }
+  ],
+  "contact_email": "plugin@example.com"
+}
